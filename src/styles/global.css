@@ -100,7 +100,7 @@
 .option-label { color: var(--lime); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.13em; }
 .rental-options h3 { margin: 10px 0; font-size: 1.75rem; font-weight: 700; }
 .rental-options article p { color: #d5e5d6; line-height: 1.7; }
-.rental-note { font-size: 0.8rem; line-height: 1.6; color: #d5e5d6; }
+.rental-note { font-size: 0.875rem; line-height: 1.6; color: #d5e5d6; }
 
 /* Preguntas desplegables con HTML nativo, sin depender de JavaScript. */
 .faq-section { padding-bottom: 92px; }
