@@ -1,15 +1,16 @@
 ---
 import { enlaceWhatsApp } from '../data/negocio';
+import IconoWhatsApp from './IconoWhatsApp.astro';
 ---
 
 <!-- Sección editorial: información del negocio proporcionada en el brief. -->
 <section id="nosotros" class="wrap section-space about-grid" aria-labelledby="nosotros-title">
-  <div>
+  <div class="reveal">
     <p class="eyebrow section-kicker">Un taller de aquí</p>
     <h2 id="nosotros-title" class="section-title">Bicicletas que conectan<br />personas y caminos.</h2>
     <img class="photo about-photo" src="https://images.unsplash.com/photo-1760062573935-170daf94c45d?auto=format&fit=crop&w=1000&q=75" alt="Mecánico ajustando los rayos de una rueda de bicicleta" width="1000" height="700" loading="lazy" />
   </div>
-  <div class="about-copy">
+  <div class="about-copy reveal" style="--delay:120ms">
     <p>Pedal Verde es un pequeño taller de San Miguel de los Bancos. Una sola persona se encarga de atender a los vecinos y a los ciclistas que pasan por el pueblo.</p>
     <p>Ya sea para volver a tu recorrido de todos los días o para conocer los alrededores durante una visita, aquí puedes consultar por reparación, mantenimiento, repuestos y alquiler.</p>
     <a href="#visitanos" class="text-link">Encuentra el taller <span aria-hidden="true">↗</span></a>
@@ -27,17 +28,17 @@ import { enlaceWhatsApp } from '../data/negocio';
       <p class="section-intro">Cuéntanos qué necesitas para coordinar los detalles antes de acercarte.</p>
     </div>
     <ol class="steps-grid">
-      <li class="step-card">
+      <li class="step-card reveal">
         <span class="step-number" aria-hidden="true">01</span>
         <h3>Cuéntanos tu idea</h3>
         <p>Indica si necesitas reparar tu bicicleta, darle mantenimiento, consultar un repuesto o alquilar una.</p>
       </li>
-      <li class="step-card">
+      <li class="step-card reveal" style="--delay:120ms">
         <span class="step-number" aria-hidden="true">02</span>
         <h3>Consulta los detalles</h3>
         <p>Pregunta por disponibilidad, precio y tiempo estimado. Confirma las condiciones del servicio que te interesa.</p>
       </li>
-      <li class="step-card">
+      <li class="step-card reveal" style="--delay:240ms">
         <span class="step-number" aria-hidden="true">03</span>
         <h3>Coordina tu visita</h3>
         <p>Acuerda cuándo acercarte al taller y solicita las indicaciones para llegar desde el parque central.</p>
@@ -47,12 +48,12 @@ import { enlaceWhatsApp } from '../data/negocio';
 </section>
 
 <section id="alquiler" class="wrap section-space" aria-labelledby="alquiler-title">
-  <div class="rental-panel">
+  <div class="rental-panel reveal">
     <div class="rental-copy">
       <p class="eyebrow section-kicker">Cambia de ritmo</p>
       <h2 id="alquiler-title" class="section-title">Descubre el camino<br />sobre dos ruedas.</h2>
       <p>¿Estás de visita? Consulta por el alquiler de bicicletas y organiza tu salida por los alrededores de San Miguel de los Bancos.</p>
-      <a href={enlaceWhatsApp} class="button rental-button" target="_blank" rel="noopener noreferrer">Consultar alquiler ↗</a>
+      <a href={enlaceWhatsApp} class="button button-lime rental-button" target="_blank" rel="noopener noreferrer"><IconoWhatsApp /> <span>Consultar alquiler</span> <span class="button-arrow" aria-hidden="true">→</span></a>
       <img class="photo rental-photo" src="https://images.unsplash.com/photo-1759252306884-0fb83f6a1b6b?auto=format&fit=crop&w=1000&q=75" alt="Bicicletas de alquiler estacionadas en fila frente a un local" width="1000" height="650" loading="lazy" />
     </div>
     <div class="rental-options">
@@ -78,7 +79,7 @@ import { enlaceWhatsApp } from '../data/negocio';
     <h2 id="faq-title" class="section-title">Preguntas<br />que ayudan.</h2>
     <p class="faq-intro">Los detalles de tu bicicleta o de tu visita pueden cambiar lo que necesitas. Conversemos.</p>
   </div>
-  <div class="faq-list">
+  <div class="faq-list reveal" style="--delay:120ms">
     <details>
       <summary>¿Qué servicios puedo consultar?</summary>
       <p>Reparación de bicicletas, mantenimiento completo, repuestos básicos y alquiler por horas o por día.</p>

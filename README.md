@@ -1,5 +1,5 @@
 # Pedal Verde — Axel Velásquez
-Sitio académico con Astro 7 y Tailwind 4. El teléfono es el ejemplo de la consigna.
+Sitio académico con Astro 7 y Tailwind 4. El WhatsApp de contacto es 098 431 8519.
 
 Sitio publicado: https://pedal-verde-axel.vercel.app
 
@@ -27,6 +27,9 @@ src/pages/index.astro compone la landing. Servicios.astro convierte las cuatro t
 Tailwind 4 se configura con @tailwindcss/vite en astro.config.mjs y @import en global.css; no necesita tailwind.config.js.
 El wireframe adjunto se creó antes del código; es un esquema digital SVG. Si el docente exige específicamente Figma/Penpot o papel, reprodúcelo allí y entrega la captura o fotografía real.
 No hay precios, dirección exacta ni disponibilidad inventados.
+
+## Mejoras visuales
+Galeria.astro muestra seis fotos de Unsplash en mosaico. Se agregaron botones con icono de WhatsApp y brillo al pasar el cursor, cinta de servicios en movimiento, insignias flotantes en la portada, aparición suave de secciones al bajar (IntersectionObserver), botón flotante de WhatsApp y encabezado fijo. Todas las animaciones se desactivan si el sistema pide reducir movimiento.
 
 Documentación: https://docs.astro.build/en/guides/styling/ y https://tailwindcss.com/docs/installation/framework-guides/astro
 

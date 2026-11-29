@@ -1,0 +1,29 @@
+---
+// Galería con fotos de Unsplash (licencia libre). Si una foto no carga, se oculta sin romper la rejilla.
+const fotos = [
+  { id: '1621527225138-b4832a1b3992', alt: 'Ciclista con chaqueta negra recorriendo un bosque en bicicleta de montaña', clase: 'g-tall', autor: 'Jake Schumacher' },
+  { id: '1675798227643-da319f8ee8f7', alt: 'Manos ajustando las piezas de una bicicleta en el taller', clase: '', autor: 'Bohdan Kadun' },
+  { id: '1562615193-cbeef074a501', alt: 'Primer plano de los piñones y la cadena de una bicicleta de montaña', clase: '', autor: 'Tom Conway' },
+  { id: '1602168430888-e344806f9f29', alt: 'Ciclista cruzando un puente de madera', clase: 'g-wide', autor: 'Tim Foster' },
+  { id: '1645520719499-6856445fe4ad', alt: 'Dos personas pedaleando por un camino de tierra', clase: '', autor: 'Richard Bell' },
+  { id: '1639343481180-9747c1820d86', alt: 'Letrero de madera con el dibujo de una bicicleta en medio del bosque', clase: 'g-wide', autor: 'Razvan Mirel' },
+];
+const src = (id: string, w: number) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
+---
+<section id="galeria" class="wrap section-space" aria-labelledby="galeria-title">
+  <div class="section-heading reveal">
+    <div>
+      <p class="eyebrow section-kicker">En ruta</p>
+      <h2 id="galeria-title" class="section-title">Caminos que se disfrutan<br />mejor en bici.</h2>
+    </div>
+    <p class="section-intro">Senderos, puentes y bosque: así se vive pedalear por los alrededores.</p>
+  </div>
+  <div class="gallery">
+    {fotos.map((f, i) => (
+      <figure class={`gallery-item reveal ${f.clase}`} style={`--delay:${i * 80}ms`}>
+        <img src={src(f.id, 900)} alt={f.alt} width="900" height="700" loading="lazy" onerror="this.closest('figure').classList.add('is-missing')" />
+        <figcaption>Foto: {f.autor}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
