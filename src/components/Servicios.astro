@@ -1,15 +1,43 @@
 ---
+// Cuatro tarjetas de servicio con icono SVG propio y animación al pasar el cursor.
 const servicios = [
- ['01','Reparación','Volvamos a poner tu bicicleta en marcha. Consulta por la revisión que necesitas.'],
- ['02','Mantenimiento','Cuida tu próxima salida con un mantenimiento completo.'],
- ['03','Repuestos','Repuestos básicos para tu bicicleta. Consulta disponibilidad por WhatsApp.'],
- ['04','Alquiler','Explora los alrededores en bicicleta. Alquiler por horas o por día.'],
+  {
+    n: '01', t: 'Reparación',
+    d: 'Volvamos a poner tu bicicleta en marcha. Consulta por la revisión que necesitas.',
+    icono: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/>',
+  },
+  {
+    n: '02', t: 'Mantenimiento',
+    d: 'Cuida tu próxima salida con un mantenimiento completo.',
+    icono: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+  },
+  {
+    n: '03', t: 'Repuestos',
+    d: 'Repuestos básicos para tu bicicleta. Consulta disponibilidad por WhatsApp.',
+    icono: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 4v6M12 14v6M4 12h6M14 12h6"/>',
+  },
+  {
+    n: '04', t: 'Alquiler',
+    d: 'Explora los alrededores en bicicleta. Alquiler por horas o por día.',
+    icono: '<circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-7h5l3 7M10 9l2 7h-6M14 5h3"/>',
+  },
 ];
 ---
 <section id="servicios" class="wrap py-20">
- <p class="eyebrow mb-4">Un taller, muchas rutas</p>
- <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-10">Todo para seguir pedaleando.</h2>
- <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
- {servicios.map(([n,t,d]) => <article class="rounded-2xl border border-green-900/15 p-6 bg-white"><span class="text-sm text-green-800">{n} /</span><h3 class="text-xl font-bold mt-8 mb-3">{t}</h3><p class="text-stone-600 leading-relaxed">{d}</p></article>)}
- </div>
+  <div class="reveal">
+    <p class="eyebrow mb-4">Un taller, muchas rutas</p>
+    <h2 class="text-4xl md:text-5xl font-bold tracking-tight mb-10">Todo para seguir pedaleando.</h2>
+  </div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    {servicios.map((s, i) => (
+      <article class="service-card reveal" style={`--delay:${i * 90}ms`}>
+        <div class="service-top">
+          <span class="service-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={s.icono} /></span>
+          <span class="text-sm text-green-800">{s.n} /</span>
+        </div>
+        <h3 class="text-xl font-bold mt-8 mb-3">{s.t}</h3>
+        <p class="text-stone-600 leading-relaxed">{s.d}</p>
+      </article>
+    ))}
+  </div>
 </section>

@@ -2,15 +2,132 @@
 import '../styles/global.css';
 import Servicios from '../components/Servicios.astro';
 import Explora from '../components/Explora.astro';
+import Galeria from '../components/Galeria.astro';
+import IconoWhatsApp from '../components/IconoWhatsApp.astro';
 import { negocio, enlaceWhatsApp } from '../data/negocio';
+
+const cinta = ['Reparación', 'Mantenimiento', 'Repuestos básicos', 'Alquiler por horas', 'Alquiler por día', 'San Miguel de los Bancos'];
 ---
-<!doctype html><html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content="Pedal Verde: reparación, mantenimiento, repuestos y alquiler de bicicletas en San Miguel de los Bancos."/><link rel="icon" href="/favicon.svg"/><title>Pedal Verde · Tu próxima ruta empieza aquí</title></head><body>
-<a href="#contenido" class="sr-only focus:not-sr-only">Saltar al contenido</a>
-<header class="wrap py-6 flex flex-wrap gap-5 justify-between items-center border-b border-green-900/15"><a href="/" aria-label="Pedal Verde, inicio" class="text-2xl font-black tracking-tight">pedal verde<span class="text-lime-600">.</span></a><nav aria-label="Navegación principal" class="site-nav"><a href="#servicios">Servicios</a><a href="#nosotros">El taller</a><a href="#alquiler">Alquiler</a><a href="#preguntas">Preguntas</a><a href="#visitanos">Visítanos</a></nav></header>
-<main id="contenido"><section class="wrap grid md:grid-cols-2 gap-10 items-center pt-14 pb-16 md:pt-20"><div><p class="eyebrow mb-6">San Miguel de los Bancos · Ecuador</p><h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.02] tracking-tight">Tu próxima ruta<br/><span class="text-green-700">empieza aquí.</span></h1><p class="text-lg text-stone-600 leading-relaxed mt-6 max-w-md">Tu bicicleta, en buenas manos. Un taller cercano para quienes viven aquí y quienes vienen a descubrir el camino.</p><a class="button mt-8" href={enlaceWhatsApp} target="_blank" rel="noopener noreferrer">Conversemos por WhatsApp ↗</a><p class="text-xs text-stone-500 mt-3">Número de ejemplo para este proyecto académico.</p></div><figure class="hero-photo"><img src="https://images.unsplash.com/photo-1741991256475-f933beb8cd42?auto=format&fit=crop&w=1200&q=75" alt="Bicicleta de montaña apoyada en un sendero del bosque" width="1200" height="1000" fetchpriority="high"/><figcaption>Menos prisa. Más camino.</figcaption></figure></section>
-<div class="bg-[#164b35] text-[#e7f5cf]"><div class="wrap py-5 flex flex-wrap gap-x-10 gap-y-2 justify-between text-sm"><span>Reparación y mantenimiento</span><span>Repuestos básicos</span><span>Alquiler por horas o por día</span></div></div>
-<Servicios/>
-<Explora/>
-<section id="visitanos" class="wrap pb-20 grid md:grid-cols-2 gap-6"><div class="rounded-3xl bg-[#e7edda] p-8 md:p-10"><p class="eyebrow mb-5">Nos vemos en el taller</p><h2 class="text-3xl font-bold mb-7">Un alto en el camino.</h2><h3 class="font-bold mb-2">Horario</h3><p class="mb-6">{negocio.horario}</p><h3 class="font-bold mb-2">Ubicación</h3><p class="leading-relaxed">{negocio.ubicacion}.</p><p class="text-sm mt-4 text-stone-600">Escríbenos para coordinar tu visita y confirmar las indicaciones.</p></div><div class="rounded-3xl bg-[#d7f578] p-8 md:p-10 flex flex-col items-start justify-center"><p class="eyebrow mb-5">¿En qué te ayudamos?</p><h2 class="text-3xl md:text-4xl font-bold mb-5">Hablemos de tu bicicleta.</h2><p class="leading-relaxed mb-7">Consulta servicios, repuestos o alquiler. Te atenderá la persona que cuida de tu bicicleta.</p><a class="button" href={enlaceWhatsApp} target="_blank" rel="noopener noreferrer">{negocio.telefonoVisible} ↗</a><p class="text-xs mt-4">Contacto provisional indicado en la consigna.</p></div></section></main>
-<footer class="wrap py-7 border-t border-green-900/15 flex flex-wrap justify-between gap-4 text-sm"><strong>pedal verde.</strong><p>Proyecto académico · Axel Velásquez · Fotos: Bohdan Kadun, Ricardo IV Tamayo y Jonathan Borba en <a class="underline" href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a></p></footer>
-</body></html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Pedal Verde: reparación, mantenimiento, repuestos y alquiler de bicicletas en San Miguel de los Bancos." />
+  <meta name="theme-color" content="#164b35" />
+  <link rel="icon" href="/favicon.svg" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <title>Pedal Verde · Tu próxima ruta empieza aquí</title>
+  <!-- Activa las animaciones solo si hay JavaScript; sin él, todo se ve igual pero quieto. -->
+  <script is:inline>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#inicio" aria-label="Pedal Verde, inicio" class="logo">
+        <svg class="logo-wheel" aria-hidden="true" viewBox="0 0 40 40" width="34" height="34"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 3v34M3 20h34M8 8l24 24M32 8 8 32" stroke="currentColor" stroke-width="1.4"/><circle cx="20" cy="20" r="4" fill="#9fbc20"/></svg>
+        <span>pedal verde<span class="text-lime-600">.</span></span>
+      </a>
+      <nav aria-label="Navegación principal" class="site-nav">
+        <a href="#servicios">Servicios</a>
+        <a href="#nosotros">El taller</a>
+        <a href="#galeria">Galería</a>
+        <a href="#alquiler">Alquiler</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#visitanos">Visítanos</a>
+      </nav>
+      <a class="button button-sm header-cta" href={enlaceWhatsApp} target="_blank" rel="noopener noreferrer"><IconoWhatsApp size={18} /> <span>Escríbenos</span></a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section id="inicio" class="hero">
+      <div class="hero-blob hero-blob-a" aria-hidden="true"></div>
+      <div class="hero-blob hero-blob-b" aria-hidden="true"></div>
+      <div class="wrap grid md:grid-cols-2 gap-10 items-center pt-14 pb-16 md:pt-20 relative">
+        <div>
+          <p class="eyebrow mb-6 fade-up">San Miguel de los Bancos · Ecuador</p>
+          <h1 class="hero-title fade-up" style="--delay:120ms">Tu próxima ruta<br /><span class="hero-highlight">empieza aquí.</span></h1>
+          <p class="text-lg text-stone-600 leading-relaxed mt-6 max-w-md fade-up" style="--delay:240ms">Tu bicicleta, en buenas manos. Un taller cercano para quienes viven aquí y quienes vienen a descubrir el camino.</p>
+          <div class="hero-actions fade-up" style="--delay:360ms">
+            <a class="button" href={enlaceWhatsApp} target="_blank" rel="noopener noreferrer"><IconoWhatsApp /> <span>Conversemos por WhatsApp</span> <span class="button-arrow" aria-hidden="true">→</span></a>
+            <a class="button button-ghost" href="#servicios"><span>Ver servicios</span> <span class="button-arrow" aria-hidden="true">↓</span></a>
+          </div>
+          <p class="text-sm text-stone-600 mt-4 fade-up" style="--delay:420ms">WhatsApp: {negocio.telefonoVisible}</p>
+        </div>
+        <figure class="hero-photo fade-up" style="--delay:200ms">
+          <img src="https://images.unsplash.com/photo-1741991256475-f933beb8cd42?auto=format&fit=crop&w=1200&q=75" alt="Bicicleta de montaña apoyada en un sendero del bosque" width="1200" height="1000" fetchpriority="high" />
+          <figcaption>Menos prisa. Más camino.</figcaption>
+          <div class="float-badge float-a" aria-hidden="true"><span class="dot"></span> Reparación y mantenimiento</div>
+          <div class="float-badge float-b" aria-hidden="true">
+            <svg class="spin" viewBox="0 0 40 40" width="26" height="26"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 4v32M4 20h32M9 9l22 22M31 9 9 31" stroke="currentColor" stroke-width="1.5"/></svg>
+            Alquiler por horas o por día
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <div class="marquee" aria-label="Servicios de Pedal Verde">
+      <div class="marquee-track">
+        {[0, 1].map((copia) => (
+          <ul class="marquee-list" aria-hidden={copia === 1 ? 'true' : undefined}>
+            {cinta.map((t) => <li>{t}<span class="marquee-sep" aria-hidden="true">✦</span></li>)}
+          </ul>
+        ))}
+      </div>
+    </div>
+
+    <Servicios />
+    <Explora />
+    <Galeria />
+
+    <section id="visitanos" class="wrap pb-20 grid md:grid-cols-2 gap-6">
+      <div class="visit-card reveal">
+        <p class="eyebrow mb-5">Nos vemos en el taller</p>
+        <h2 class="text-3xl font-bold mb-7">Un alto en el camino.</h2>
+        <h3 class="font-bold mb-2">Horario</h3>
+        <p class="mb-6">{negocio.horario}</p>
+        <h3 class="font-bold mb-2">Ubicación</h3>
+        <p class="leading-relaxed">{negocio.ubicacion}.</p>
+        <p class="text-sm mt-4 text-stone-600">Escríbenos para coordinar tu visita y confirmar las indicaciones.</p>
+      </div>
+      <div class="contact-card reveal" style="--delay:120ms">
+        <svg class="contact-wheel spin-slow" aria-hidden="true" viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="6"/><path d="M100 12v176M12 100h176M38 38l124 124M162 38 38 162" stroke="currentColor" stroke-width="3"/><circle cx="100" cy="100" r="14" fill="currentColor"/></svg>
+        <p class="eyebrow mb-5">¿En qué te ayudamos?</p>
+        <h2 class="text-3xl md:text-4xl font-bold mb-5">Hablemos de tu bicicleta.</h2>
+        <p class="leading-relaxed mb-7">Consulta servicios, repuestos o alquiler. Te atenderá la persona que cuida de tu bicicleta.</p>
+        <a class="button" href={enlaceWhatsApp} target="_blank" rel="noopener noreferrer"><IconoWhatsApp /> <span>Conversemos por WhatsApp</span> <span class="button-arrow" aria-hidden="true">→</span></a>
+        <p class="text-sm mt-4">WhatsApp: {negocio.telefonoVisible}</p>
+      </div>
+    </section>
+  </main>
+
+  <a class="wa-float" href={enlaceWhatsApp} target="_blank" rel="noopener noreferrer" aria-label="Escribir a Pedal Verde por WhatsApp"><IconoWhatsApp size={28} /></a>
+
+  <footer class="wrap py-7 border-t border-green-900/15 flex flex-wrap justify-between gap-4 text-sm">
+    <strong>pedal verde.</strong>
+    <p>Proyecto académico · Axel Velásquez · Fotos de <a class="underline" href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a>: Bohdan Kadun, Ricardo IV Tamayo, Jonathan Borba, Jake Schumacher, Tom Conway, Tim Foster, Richard Bell y Razvan Mirel</p>
+  </footer>
+
+  <!-- Aparición suave de las secciones al bajar. Respeta "reducir movimiento". -->
+  <script>
+    const elementos = document.querySelectorAll('.reveal');
+    const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducir || !('IntersectionObserver' in window)) {
+      elementos.forEach((el) => el.classList.add('is-visible'));
+    } else {
+      const observador = new IntersectionObserver((entradas) => {
+        entradas.forEach((entrada) => {
+          if (entrada.isIntersecting) {
+            entrada.target.classList.add('is-visible');
+            observador.unobserve(entrada.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+      elementos.forEach((el) => observador.observe(el));
+    }
+  </script>
+</body>
+</html>
