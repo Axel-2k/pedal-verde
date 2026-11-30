@@ -132,7 +132,7 @@
 
 /* Ajustes para tablet y celular, sin anchos fijos en el contenido. */
 @media (max-width: 760px) {
-  /* Menú en una sola fila deslizable: en el celular ningún enlace queda suelto en otra línea. */
+  /* Menú en una sola fila: en el celular ningún enlace queda suelto en otra línea. */
   .site-nav {
     width: 100%;
     flex-wrap: nowrap;
